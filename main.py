@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Write the one-line late-reply excuse to /output/entry.txt.
+"""sorry-late-excuse-01 — one-line excuse for a late reply.
 
+Write the one-line late-reply excuse to /output/entry.txt.
 Deterministic, standard-library only. The entry is a single line of
 at most 160 characters, with no links, handles, or personal details.
+Running this module always produces byte-identical output.
 """
 
 import os
@@ -15,6 +17,11 @@ ENTRY = (
 )
 MAX_CHARS = 160
 OUTPUT_PATH = "/output/entry.txt"
+
+assert 1 <= len(ENTRY) <= MAX_CHARS and "\n" not in ENTRY, (
+    f"entry must be one non-empty line of at most {MAX_CHARS} characters, "
+    f"got {len(ENTRY)} characters"
+)
 
 
 def main() -> int:
